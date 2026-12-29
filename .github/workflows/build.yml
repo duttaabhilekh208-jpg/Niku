@@ -1,0 +1,20 @@
+name: Build Niku
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o niku.zip
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.7' }
+      - run: gradle assembleDebug
+      - run: |
+          cp app/build/outputs/apk/debug/app-debug.apk niku.apk
+          gh release create "v${{ github.run_number }}" niku.apk --title "Niku ${{ github.run_number }}" --notes "Niku APK"
+        env:
+          GH_TOKEN: ${{ github.token }}

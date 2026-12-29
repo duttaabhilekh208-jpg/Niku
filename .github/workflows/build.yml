@@ -1,4 +1,4 @@
-name: Build Niku
+name: Build Jarvis 
 on: workflow_dispatch
 permissions:
   contents: write
